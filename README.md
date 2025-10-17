@@ -38,13 +38,22 @@ Accede a la documentación Swagger en: http://localhost:5180/swagger
 - Swagger/OpenAPI
 
 
+
 Característica    |  API (RESTful)                       |  Servicio Web (SOAP, XML-RPC)                
 ------------------+--------------------------------------+----------------------------------------------
+
 Protocolo         |  HTTP/HTTPS, a veces WebSocket       |  SOAP usa HTTP, SMTP, FTP, etc.              
-Formato de datos  |  JSON, XML, YAML, etc.               |  XML                                         
-Facilidad de uso  |  Más simple, menos acoplado          |  Más complejo, requiere WSDL                 
+
+Formato de datos  |  JSON, XML, YAML, etc.               |  XML                                   
+
+Facilidad de uso  |  Más simple, menos acoplado          |  Más complejo, requiere WSDL           
+
 Estándares        |  No requiere estándares estrictos    |  Basado en estándares estrictos (WSDL, XSD)  
+
 Seguridad         |  OAuth, JWT, HTTPS                   |  WS-Security, HTTPS                          
+
 Compatibilidad    |  Multiplataforma, fácil de consumir  |  Mejor integración con sistemas empresariales
+
 Documentación     |  OpenAPI/Swagger                     |  WSDL                                        
+
 Ejemplo de uso    |  APIs de Twitter, Spotify, GitHub    |  Servicios bancarios, empresariales antiguos 
