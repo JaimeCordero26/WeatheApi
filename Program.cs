@@ -11,13 +11,28 @@ builder.Services.AddSwaggerGen();
 builder.Services.AddDbContext<WeatherContext>(options =>
     options.UseSqlite("Data Source=weather.db"));
 
+// Agregar CORS para desarrollo
+builder.Services.AddCors(options =>
+{
+    options.AddDefaultPolicy(policy =>
+    {
+        policy.AllowAnyOrigin()
+              .AllowAnyMethod()
+              .AllowAnyHeader();
+    });
+});
+
 var app = builder.Build();
 
 // Middleware de Swagger
 app.UseSwagger();
 app.UseSwaggerUI();
 
-app.UseHttpsRedirection();
+// COMENTAR o QUITAR la redirección HTTPS cuando uses HTTP
+// app.UseHttpsRedirection();
+
+// Habilitar CORS
+app.UseCors();
 
 // CRUD Endpoints
 
@@ -26,7 +41,8 @@ app.MapGet("/weatherforecast", async (WeatherContext db) =>
 {
     return await db.WeatherForecasts.ToListAsync();
 })
-.WithName("GetWeatherForecasts");
+.WithName("GetWeatherForecasts")
+.WithOpenApi();
 
 // GET - Obtener un pronóstico por ID
 app.MapGet("/weatherforecast/{id}", async (int id, WeatherContext db) =>
@@ -34,7 +50,8 @@ app.MapGet("/weatherforecast/{id}", async (int id, WeatherContext db) =>
     var forecast = await db.WeatherForecasts.FindAsync(id);
     return forecast is not null ? Results.Ok(forecast) : Results.NotFound();
 })
-.WithName("GetWeatherForecastById");
+.WithName("GetWeatherForecastById")
+.WithOpenApi();
 
 // POST - Crear un nuevo pronóstico
 app.MapPost("/weatherforecast", async (WeatherForecast forecast, WeatherContext db) =>
@@ -43,7 +60,8 @@ app.MapPost("/weatherforecast", async (WeatherForecast forecast, WeatherContext 
     await db.SaveChangesAsync();
     return Results.Created($"/weatherforecast/{forecast.Id}", forecast);
 })
-.WithName("CreateWeatherForecast");
+.WithName("CreateWeatherForecast")
+.WithOpenApi();
 
 // PUT - Actualizar un pronóstico existente
 app.MapPut("/weatherforecast/{id}", async (int id, WeatherForecast updatedForecast, WeatherContext db) =>
@@ -58,7 +76,8 @@ app.MapPut("/weatherforecast/{id}", async (int id, WeatherForecast updatedForeca
     await db.SaveChangesAsync();
     return Results.NoContent();
 })
-.WithName("UpdateWeatherForecast");
+.WithName("UpdateWeatherForecast")
+.WithOpenApi();
 
 // DELETE - Eliminar un pronóstico
 app.MapDelete("/weatherforecast/{id}", async (int id, WeatherContext db) =>
@@ -70,6 +89,7 @@ app.MapDelete("/weatherforecast/{id}", async (int id, WeatherContext db) =>
     await db.SaveChangesAsync();
     return Results.NoContent();
 })
-.WithName("DeleteWeatherForecast");
+.WithName("DeleteWeatherForecast")
+.WithOpenApi();
 
 app.Run();
